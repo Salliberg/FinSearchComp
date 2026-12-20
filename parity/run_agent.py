@@ -13,12 +13,14 @@ the Harbor task and the Harbor claude-code agent:
 - launch: the instruction on stdin to
   `claude --verbose --output-format=stream-json --permission-mode=bypassPermissions --print`
   with IS_SANDBOX=1, CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 and ANTHROPIC_MODEL set.
+  Harbor also sets ANTHROPIC_DEFAULT_*_MODEL and CLAUDE_CODE_SUBAGENT_MODEL when a
+  custom ANTHROPIC_BASE_URL is used; this runner does not (parity used none).
 
 The answer is the content of /app/answer.md (empty if the agent wrote none). Output
-is in chat.py's result format, so finsearchcomp/eval/eval.py grades it unchanged.
+is in chat.py's result format, so finsearchcomp/eval/eval.py grades it directly.
 
 Example:
-    docker build -t finsearchcomp-parity-claude parity
+    docker build -t finsearchcomp-parity-claude --build-arg CLAUDE_CODE_VERSION=2.1.329 parity
     export ANTHROPIC_API_KEY=...
     python parity/run_agent.py --model claude-haiku-5-5 --tiers t2,t3 --out parity/runs/run1 --workers 6
 """

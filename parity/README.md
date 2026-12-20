@@ -8,19 +8,21 @@ and are graded by the same judge. Only the harness differs.
 
 | File | Role |
 | --- | --- |
-| `Dockerfile` | Agent image: `python:3.12-slim` + Claude Code (`--build-arg CLAUDE_CODE_VERSION=...`) |
+| `Dockerfile` | Agent image: `python:3.12-slim` + Claude Code 2.1.329 (change with `--build-arg CLAUDE_CODE_VERSION=...`) |
 | `instruction.md` | The Harbor task instruction: upstream prompt plus where to write the answer |
 | `run_agent.py` | Runs the agent per question in Docker, writes `chat.json` in `chat.py`'s format |
 | `score.py` | Summarises `eval.py` output with the Harbor verifier's rules |
 
-Grading uses the unchanged `finsearchcomp/eval/eval.py`. A judge name with a `/`
-(e.g. `openai/gpt-5.4`) goes through LiteLLM (`models/litellm_api.py`).
+Grading uses `finsearchcomp/eval/eval.py` with the same prompts and scoring rules. Its
+changes are limited to parsing the judge reply, counting accuracy (see the upstream
+issue), a `--workers` option for parallel judging, and routing a judge name with a `/`
+(e.g. `openai/gpt-5.4`) through LiteLLM (`models/litellm_api.py`).
 
 ## Run
 
 ```bash
 pip install -r finsearchcomp/requirements.txt litellm
-docker build -t finsearchcomp-parity-claude parity
+docker build -t finsearchcomp-parity-claude --build-arg CLAUDE_CODE_VERSION=2.1.329 parity
 
 export ANTHROPIC_API_KEY=...   # agent; add other variables with --pass-env
 export OPENAI_API_KEY=...      # judge
@@ -31,8 +33,16 @@ PYTHONPATH=. python finsearchcomp/eval/eval.py --model_name openai/gpt-5.4 --wor
 python parity/score.py parity/runs/run1/eval.json
 ```
 
+The parity subset is the 33 tasks in the adapter's `parity_task_ids.txt`; pass it with
+`--task-ids <file>`.
+
 `run_agent.py` skips tasks that already have a response, so an interrupted run can be
 resumed with the same command. Use `--tiers`, `--task-ids` or `--limit` for a subset.
 
 Run T1 on the same UTC day as the Harbor side: `eval.py` refreshes its market
 snapshots when they are not from today.
+
+Difference from Harbor's claude-code agent: with a custom `ANTHROPIC_BASE_URL`, Harbor
+also sets `ANTHROPIC_DEFAULT_*_MODEL` and `CLAUDE_CODE_SUBAGENT_MODEL` to the agent
+model. This runner sets only `ANTHROPIC_MODEL`. Parity ran without a custom base URL,
+so both sides used the same model for every call.
