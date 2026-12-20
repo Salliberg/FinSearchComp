@@ -46,3 +46,11 @@ Difference from Harbor's claude-code agent: with a custom `ANTHROPIC_BASE_URL`, 
 also sets `ANTHROPIC_DEFAULT_*_MODEL` and `CLAUDE_CODE_SUBAGENT_MODEL` to the agent
 model. This runner sets only `ANTHROPIC_MODEL`. Parity ran without a custom base URL,
 so both sides used the same model for every call.
+
+## Evidence
+
+`artifacts/finsearchcomp-parity-evidence.tar.gz` contains the sanitized Harbor and
+original-side run outputs, task-level trajectories, judge outputs, rewards, the
+391-task oracle summary, and the 33-task judge sanity results. The adjacent
+`.sha256` file verifies the archive. Container files, caches, credentials, account
+identifiers, usernames, and private provider names are excluded.
