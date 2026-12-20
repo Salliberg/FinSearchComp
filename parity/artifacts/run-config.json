@@ -1,0 +1,9 @@
+{
+  "agent": "claude-code",
+  "agent_version": "2.1.329",
+  "agent_model": "anthropic/claude-haiku-5-5",
+  "judge": "openai/gpt-5.4",
+  "tasks": 33,
+  "runs": 3,
+  "note": "Both sides used the same preinstalled agent version. The Harbor image Dockerfile is included under harbor-image/."
+}

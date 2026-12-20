@@ -51,6 +51,11 @@ so both sides used the same model for every call.
 
 `artifacts/finsearchcomp-parity-evidence.tar.gz` contains the sanitized Harbor and
 original-side run outputs, task-level trajectories, judge outputs, rewards, the
-391-task oracle summary, and the 33-task judge sanity results. The adjacent
-`.sha256` file verifies the archive. Container files, caches, credentials, account
-identifiers, usernames, and private provider names are excluded.
+391-task oracle summary, and the 33-task judge sanity results. It now includes
+`chat.json` and `eval.json` for all three original-side runs. The initial
+agent-phase log for original run 3 was not retained; its complete answers and
+judge outputs are included. `artifacts/harbor-image.Dockerfile` is the Dockerfile
+used for the preinstalled Harbor agent image, and `artifacts/run-config.json`
+records the agent and judge versions. The adjacent `.sha256` file verifies the
+archive. Container files, caches, credentials, account identifiers, usernames,
+and private provider names are excluded.
