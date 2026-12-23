@@ -11,7 +11,7 @@ the Harbor task and the Harbor claude-code agent:
 - container: python:3.12-slim + Claude Code (parity/Dockerfile), cwd /app,
   1 CPU, 2 GB memory, public network, 3600 s timeout;
 - launch: the instruction on stdin to
-  `claude --verbose --output-format=stream-json --permission-mode=bypassPermissions --print`
+  `claude --verbose --output-format=stream-json --permission-mode=bypassPermissions --disallowedTools WebSearch --print`
   with IS_SANDBOX=1, CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 and ANTHROPIC_MODEL set.
   Harbor also sets ANTHROPIC_DEFAULT_*_MODEL and CLAUDE_CODE_SUBAGENT_MODEL when a
   custom ANTHROPIC_BASE_URL is used; this runner does not (parity used none).
@@ -99,7 +99,7 @@ def run_one(record: dict, args, out: Path, pass_env: list[str]) -> dict:
         args.image, "bash", "-c",
         "mkdir -p $CLAUDE_CONFIG_DIR && "
         "claude --verbose --output-format=stream-json "
-        "--permission-mode=bypassPermissions --print 2>&1 | tee /logs/agent/claude-code.txt",
+        "--permission-mode=bypassPermissions --disallowedTools WebSearch --print 2>&1 | tee /logs/agent/claude-code.txt",
     ]
 
     instruction = INSTRUCTION.replace("{prompt}", record["prompt"])

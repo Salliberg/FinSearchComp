@@ -34,7 +34,9 @@ python parity/score.py parity/runs/run1/eval.json
 ```
 
 The parity subset is the 33 tasks in the adapter's `parity_task_ids.txt`; pass it with
-`--task-ids <file>`.
+`--task-ids <file>`. The runner explicitly passes `--disallowedTools WebSearch`
+to match the historical parity tool set. Both sides used WebFetch and Bash; native
+WebSearch was unavailable.
 
 `run_agent.py` skips tasks that already have a response, so an interrupted run can be
 resumed with the same command. Use `--tiers`, `--task-ids` or `--limit` for a subset.
